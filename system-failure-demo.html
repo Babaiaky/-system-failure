@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050608">
+<title>SYSTEM FAILURE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050608;color:#e9f2f5;font-family:monospace}main{width:92%;max-width:600px;padding:25px;border:1px solid #39515a;background:#070b0e}h1{color:#ff4b5c}.bar{height:8px;background:#17242a}.fill{height:100%;width:0;background:#ff4558}.log{height:150px;overflow:auto;color:#8fa9b2}button{padding:15px;background:#a91527;color:white;border:0;width:100%;font-weight:bold}small{display:block;margin-top:15px;color:#71868d}#result{display:none;color:#ff6572}
+</style>
+</head>
+<body><main><h1>SYSTEM FAILURE</h1><p>Simulação visual de diagnóstico do dispositivo.</p><div class="bar"><div class="fill" id="fill"></div></div><p id="pct">AGUARDANDO · 0%</p><div class="log" id="log">Ambiente de demonstração carregado.<br>Nenhuma permissão solicitada.</div><button id="start">INICIAR SIMULAÇÃO</button><div id="result">REINICIALIZAÇÃO SIMULADA<br>Pegadinha! Seu aparelho não foi alterado.</div><small>DEMONSTRAÇÃO INOFENSIVA. Não acessa dados ou configurações.</small></main>
+<script>
+const b=document.getElementById("start"),f=document.getElementById("fill"),p=document.getElementById("pct"),l=document.getElementById("log");b.onclick=()=>{b.disabled=true;let i=0;const t=setInterval(()=>{i++;f.style.width=i*20+"%";p.textContent="DIAGNÓSTICO VISUAL · "+i*20+"%";l.innerHTML+="<br>> "+["Verificando interface...","Analisando módulos fictícios...","Alerta visual simulado...","Preparando sequência...","Nenhuma alteração no aparelho."][i-1];if(i===5){clearInterval(t);b.style.display="none";document.getElementById("result").style.display="block"}},850)};
+</script></body></html>
