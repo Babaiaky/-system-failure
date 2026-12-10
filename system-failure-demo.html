@@ -2,151 +2,70 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#000000">
-  <title>System Failure | Simulação</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      margin: 0;
-      background: #000;
-      color: #ff2020;
-      font-family: monospace;
-      overflow: hidden;
-    }
-
-    #screen {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-      text-align: center;
-      animation: flicker .15s infinite;
-    }
-
-    h1 {
-      font-size: clamp(40px, 12vw, 76px);
-      text-shadow: 0 0 20px red;
-      margin: 20px 0;
-    }
-
-    #alert {
-      font-size: 20px;
-    }
-
-    #log {
-      width: 100%;
-      max-width: 350px;
-      margin-top: 25px;
-      text-align: left;
-      line-height: 1.8;
-      font-size: 13px;
-    }
-
-    #shutdown {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #000;
-      color: white;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      text-align: center;
-    }
-
-    @keyframes flicker {
-      0%, 100% { opacity: 1; }
-      50% { opacity: .75; }
-    }
-
-    @keyframes flash {
-      0%, 100% { background: #000; }
-      50% { background: #222; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Failure</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#000;color:#ff1717;
+ font-family:monospace;text-align:center;
+ min-height:100vh;display:flex;
+ align-items:center;justify-content:center;
+ overflow:hidden;
+}
+#screen{width:100%;padding:25px}
+h1{
+ font-size:clamp(48px,13vw,90px);
+ color:red;text-shadow:0 0 18px red;
+ animation:pulse .5s infinite alternate;
+}
+p{font-size:17px}
+#bar{height:8px;background:#300;margin:25px 0}
+#progress{height:8px;background:red;width:0}
+#final{display:none;color:white}
+@keyframes pulse{to{opacity:.25}}
+</style>
 </head>
-
 <body>
-
-  <main id="screen">
-    <div id="alert">⚠ SYSTEM FAILURE ⚠</div>
-    <h1>HACKEADO</h1>
-    <div>FALHA CRÍTICA DO SISTEMA</div>
-    <div id="log" aria-live="polite"></div>
-  </main>
-
-  <section id="shutdown">
-    <h1>REINICIANDO...</h1>
-    <p>SIMULAÇÃO DE DESLIGAMENTO</p>
-  </section>
-
-  <script>
-    (() => {
-      const screen = document.getElementById("screen");
-      const shutdown = document.getElementById("shutdown");
-      const log = document.getElementById("log");
-
-      const messages = [
-        "INICIANDO DIAGNÓSTICO...",
-        "ACESSO NÃO AUTORIZADO",
-        "ERRO: SISTEMA COMPROMETIDO",
-        "FALHA DE SEGURANÇA",
-        "VERIFICANDO ARQUIVOS...",
-        "CONEXÃO INTERROMPIDA",
-        "PREPARANDO REINICIALIZAÇÃO..."
-      ];
-
-      let index = 0;
-
-      const interval = setInterval(() => {
-        if (index >= messages.length) {
-          clearInterval(interval);
-          return;
-        }
-
-        const line = document.createElement("div");
-        line.textContent = messages[index++];
-        log.appendChild(line);
-      }, 850);
-
-      setTimeout(() => {
-        clearInterval(interval);
-        screen.style.display = "none";
-        shutdown.style.display = "flex";
-        shutdown.style.animation = "flash .2s 3";
-      }, 7000);
-
-      setTimeout(() => {
-        document.body.innerHTML = `
-          <main style="
-            background:#000;
-            color:#fff;
-            min-height:100vh;
-            display:flex;
-            flex-direction:column;
-            justify-content:center;
-            align-items:center;
-            text-align:center;
-            font-family:monospace;
-          ">
-            <h2>SIMULAÇÃO FINALIZADA</h2>
-            <p>SEU APARELHO NÃO FOI ALTERADO.</p>
-          </main>
-        `;
-      }, 10000);
-    })();
-  </script>
-
+<div id="screen">
+<h1>HACKEADO</h1>
+<p>⚠ FALHA CRÍTICA DO SISTEMA</p>
+<p id="message">INICIANDO DIAGNÓSTICO...</p>
+<div id="bar"><div id="progress"></div></div>
+<p id="timer">10</p>
+</div>
+<div id="final">
+<h1>REINICIANDO...</h1>
+<p>SIMULAÇÃO FINALIZADA</p>
+<p>Seu aparelho não foi alterado.</p>
+</div>
+<script>
+const messages=[
+"ACESSO NÃO AUTORIZADO...",
+"ANALISANDO SISTEMA...",
+"ERRO CRÍTICO DETECTADO...",
+"FALHA NA SEGURANÇA...",
+"ENCERRANDO SIMULAÇÃO..."
+];
+let time=10;
+const timer=document.getElementById("timer");
+const message=document.getElementById("message");
+const progress=document.getElementById("progress");
+const screen=document.getElementById("screen");
+const final=document.getElementById("final");
+let step=0;
+const run=setInterval(()=>{
+ time--;
+ timer.textContent=time;
+ progress.style.width=((10-time)*10)+"%";
+ message.textContent=messages[Math.min(step++,messages.length-1)];
+ if(time<=0){
+ clearInterval(run);
+ screen.style.display="none";
+ final.style.display="block";
+ }
+},1000);
+</script>
 </body>
 </html>
