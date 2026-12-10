@@ -6,56 +6,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>System Failure</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#000;color:red;font-family:monospace;text-align:center;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#screen{width:100%;padding:25px}
-h1{font-size:clamp(48px,13vw,90px);color:red;text-shadow:0 0 18px red;animation:pulse .5s infinite alternate}
-p{font-size:17px}
-#bar{height:8px;background:#300;margin:25px 0}
-#progress{height:8px;background:red;width:0}
-#final{display:none;color:white}
-@keyframes pulse{to{opacity:.25}}
+* { box-sizing:border-box; }
+
+html, body {
+  margin:0;
+  width:100%;
+  height:100%;
+  background:#000;
+  color:red;
+  font-family:monospace;
+  overflow:hidden;
+}
+
+body {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+#screen, #final {
+  width:100%;
+  padding:20px;
+}
+
+h1 {
+  font-size:clamp(48px,13vw,90px);
+  color:red;
+  text-shadow:0 0 20px red;
+  animation:pulse .5s infinite alternate;
+}
+
+p { font-size:17px; }
+
+#bar {
+  height:10px;
+  background:#300;
+  margin:25px 0;
+}
+
+#progress {
+  height:100%;
+  width:0%;
+  background:red;
+  transition:width 1s linear;
+}
+
+#final {
+  display:none;
+  color:white;
+}
+
+#final h1 {
+  color:red;
+}
+
+@keyframes pulse {
+  to { opacity:.25; }
+}
 </style>
 </head>
+
 <body>
+
 <div id="screen">
-<h1>HACKEADO</h1>
-<p>⚠ FALHA CRÍTICA DO SISTEMA</p>
-<p id="message">INICIANDO DIAGNÓSTICO...</p>
-<div id="bar"><div id="progress"></div></div>
-<p id="timer">10</p>
+  <h1>HACKEADO</h1>
+  <p>⚠ FALHA CRÍTICA DO SISTEMA</p>
+  <p id="message">INICIANDO DIAGNÓSTICO...</p>
+  <div id="bar"><div id="progress"></div></div>
+  <p id="timer">10</p>
 </div>
+
 <div id="final">
-<h1>REINICIANDO...</h1>
-<p>SIMULAÇÃO FINALIZADA</p>
-<p>Seu aparelho não foi alterado.</p>
+  <h1>REINICIANDO...</h1>
+  <p>SIMULAÇÃO FINALIZADA</p>
+  <p>Seu aparelho não foi alterado.</p>
 </div>
+
 <script>
-const messages=[
-"ACESSO NÃO AUTORIZADO...",
-"ANALISANDO SISTEMA...",
-"ERRO CRÍTICO DETECTADO...",
-"FALHA NA SEGURANÇA...",
-"ENCERRANDO SIMULAÇÃO..."
-];
-let time=10;
-const timer=document.getElementById("timer");
-const message=document.getElementById("message");
-const progress=document.getElementById("progress");
-const screen=document.getElementById("screen");
-const final=document.getElementById("final");
-let step=0;
-const run=setInterval(()=>{
-time--;
-timer.textContent=time;
-progress.style.width=((10-time)*10)+"%";
-message.textContent=messages[Math.min(step++,messages.length-1)];
-if(time<=0){
-clearInterval(run);
-screen.style.display="none";
-final.style.display="block";
-}
-},1000);
+(function() {
+  const messages = [
+    "ACESSO NÃO AUTORIZADO...",
+    "ANALISANDO SISTEMA...",
+    "ERRO CRÍTICO DETECTADO...",
+    "FALHA NA SEGURANÇA...",
+    "ENCERRANDO SIMULAÇÃO..."
+  ];
+
+  let time = 10;
+  let step = 0;
+
+  const timer = document.getElementById("timer");
+  const message = document.getElementById("message");
+  const progress = document.getElementById("progress");
+  const screen = document.getElementById("screen");
+  const final = document.getElementById("final");
+
+  const run = setInterval(function() {
+    time--;
+
+    timer.textContent = time;
+    progress.style.width = ((10-time)*10) + "%";
+    message.textContent =
+      messages[Math.min(step++, messages.length-1)];
+
+    if(time <= 0) {
+      clearInterval(run);
+      screen.style.display = "none";
+      final.style.display = "block";
+    }
+  }, 1000);
+})();
 </script>
+
 </body>
 </html>
